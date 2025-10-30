@@ -1,0 +1,3 @@
+200;Papeterie SA;12 Rue du Commerce;FR1234567890;5000;Papeterie
+201;Informatique SARL;5 Avenue du Net;FR0987654321;10000;Informatique
+202;Electronique Ltd;8 Boulevard Tech;FR1122334455;15000;Electronique
