@@ -7,6 +7,7 @@ import java.util.Scanner;
 public class PP {
     static void main() throws IOException, InterruptedException
     {
+        Stock monStock = new Stock();
         Scanner scanner = new Scanner(System.in );
         boolean repeat = true;
 
@@ -124,7 +125,7 @@ public class PP {
             return;
         }
 
-        Article article = new Article(code, idFournisseur, nom, prix, qtit_stock);
+        Article article = new Article(code, /*idFournisseur,*/ nom, prix, qtit_stock);
 
         clearConsole();
         System.out.println("Article créé avec succès !");

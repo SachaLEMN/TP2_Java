@@ -1,12 +1,20 @@
 import java.io.*;
+import java.util.List;
 import java.util.TreeMap;
 
 public class Stock {
+    private bdUtil db;
     TreeMap<Integer, Article> articles;
 
     public Stock()
     {
         articles = new TreeMap<>();
+        db = new bdUtil();
+
+        List<Article> articlesBDD = db.getFromDB();
+        for (Article a : articlesBDD) {
+            articles.put(a.getCode(), a);
+        }
     }
 
     public Stock(Stock autre)
@@ -29,6 +37,8 @@ public class Stock {
             throw new IllegalArgumentException("Erreur : un article avec ce code existe déjà !");
         }
         articles.put(a.getCode(), a);
+
+        db.setIntoDB(a);
     }
 
     public Double prix(int code)
@@ -63,7 +73,7 @@ public class Stock {
             a.setQtit_stock(a.getQtit_stock() + nbArt);
         }
         else {
-            a = new Article(code, 0, "Inconnu", 0.0, nbArt);
+            a = new Article(code, /*0,*/ "Inconnu", 0.0, nbArt);
             System.out.println("Merci de préciser l'id fournisseur, le nom de l'article ainsi que son prix");
             articles.put(code, a);
         }
@@ -75,6 +85,7 @@ public class Stock {
         if (a != null && a.getQtit_stock() > 0)
         {
             articles.remove(code);
+            db.deleteFromDB(code);
             return true;
         }
         return false;
@@ -91,7 +102,7 @@ public class Stock {
                 String nom = parts[2];
                 double prix = Double.parseDouble(parts[3]);
                 int qte = Integer.parseInt(parts[4]);
-                Article article = new Article(code, codeFournisseur, nom, prix, qte);
+                Article article = new Article(code, /*codeFournisseur,*/ nom, prix, qte);
                 insertion(article);
             }
             System.out.println("Articles chargés depuis " + cheminFichier);
@@ -104,7 +115,7 @@ public class Stock {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(cheminFichier))) {
             for (Article article : articles.values()) {
                 bw.write(article.getCode() + ";" +
-                        article.getFournisseur() + ";" +
+//                        article.getFournisseur() + ";" +
                         article.getNom() + ";" +
                         article.getPrix() + ";" +
                         article.getQtit_stock());
@@ -115,6 +126,7 @@ public class Stock {
             System.out.println("Erreur d’écriture du fichier " + cheminFichier + " : " + e.getMessage());
         }
     }
+
 
     public void affiche() {
         for (Article a : articles.values()) {
